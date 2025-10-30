@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: notification
+
+  cloud:
+    function:
+      definition: sendNotification;sendNotificationPayment
+    stream:
+      function:
+        definition: sendNotification;sendNotificationPayment
+      bindings:
+        sendNotification-in-0:
+          destination: order-topic
+          content-type: application/json
+        sendNotificationPayment-in-0:
+          destination: payment-topic
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+
+server:
+  port: 8083
